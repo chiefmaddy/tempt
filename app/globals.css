@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Design Tokens ── */
+@theme {
+  --color-mint:       #c8dabe;
+  --color-cream:      #fdf8f4;
+  --color-brown:      #3d1f0d;
+  --color-terracotta: #c4621e;
+  --color-caramel:    #d4956a;
+  --color-khaki:      #e4d5b4;
+  --color-blush:      #f5c9b8;
+  --color-salmon:     #f0b09a;
+  --color-tan:        #e8d5c2;
+  --color-mocha:      #1a0a00;
+  --color-yellow:     #f5c842;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-oswald);
+  --font-sans:    var(--font-poppins);
+  --font-script:  var(--font-dancing);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #c8dabe;
+  --foreground: #3d1f0d;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+
 }
+
+/* ── Scroll-triggered fade (keyframe so animation-delay doesn't bleed into hover transitions) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; }
+.fade-up.visible { animation: fadeUp 0.65s ease forwards; }
+
+/* ── Marquee (homepage) ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 28s linear infinite; }
+
+/* ── Marquee (menu page) ── */
+@keyframes marqueeMenu {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-menu { animation: marqueeMenu 16s linear infinite; }
+
+/* ── Floating dessert background ── */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Character animations — transform-box makes transform-origin relative to the element's own box */
+@keyframes iceDrip {
+  0%, 18%   { transform: translateY(0);    opacity: 0; }
+  22%        { opacity: 1; }
+  62%        { transform: translateY(22px); opacity: 0.8; }
+  70%, 100%  { transform: translateY(22px); opacity: 0; }
+}
+@keyframes cakeLift {
+  0%, 25%   { transform: translateY(0); }
+  50%, 65%  { transform: translateY(-9px); }
+  90%, 100% { transform: translateY(0); }
+}
+@keyframes cherryBounce {
+  0%, 15%   { transform: translateY(0)    scaleY(1); }
+  30%        { transform: translateY(-12px) scaleY(1.15); }
+  45%        { transform: translateY(2px)  scaleY(0.88); }
+  60%        { transform: translateY(-5px) scaleY(1.06); }
+  80%, 100%  { transform: translateY(0)    scaleY(1); }
+}
+@keyframes frostWobble {
+  0%, 100%  { transform: rotate(0deg); }
+  25%        { transform: rotate(-7deg); }
+  75%        { transform: rotate(7deg); }
+}
+@keyframes macaronBreath {
+  0%, 100%  { transform: scale(1); }
+  50%        { transform: scale(1.08); }
+}
+@keyframes cookieSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes berrySway {
+  0%, 100%  { transform: rotate(-9deg); }
+  50%        { transform: rotate(9deg); }
+}
+@keyframes popsicleRock {
+  0%, 100%  { transform: rotate(-13deg); }
+  50%        { transform: rotate(13deg); }
+}
+@keyframes gelatoMelt {
+  0%, 25%   { transform: scaleY(1) translateY(0); }
+  55%, 68%  { transform: scaleY(0.82) translateY(6px); }
+  100%       { transform: scaleY(1) translateY(0); }
+}
+@keyframes bite1 {
+  0%, 5%    { opacity: 1; transform: scale(1) rotate(0deg); }
+  13%, 90%  { opacity: 0; transform: scale(0) rotate(-15deg); }
+  97%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes bite2 {
+  0%, 32%   { opacity: 1; transform: scale(1) rotate(0deg); }
+  40%, 90%  { opacity: 0; transform: scale(0) rotate(10deg); }
+  97%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes bite3 {
+  0%, 58%   { opacity: 1; transform: scale(1) rotate(0deg); }
+  66%, 90%  { opacity: 0; transform: scale(0) rotate(-10deg); }
+  97%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.anim-ice-drip  { animation: iceDrip      3.2s ease-in-out infinite; transform-box: fill-box; }
+.anim-cake-top  { animation: cakeLift     4.0s ease-in-out infinite; transform-box: fill-box; }
+.anim-cherry    { animation: cherryBounce 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.anim-frost     { animation: frostWobble  2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.anim-macaron   { animation: macaronBreath 2.2s ease-in-out infinite; transform-box: fill-box; }
+.anim-cookie    { animation: cookieSpin   8.0s linear      infinite; transform-box: fill-box; }
+.anim-berry     { animation: berrySway    3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.anim-popsicle  { animation: popsicleRock 2.8s ease-in-out infinite; transform-box: fill-box; }
+.anim-scoop     { animation: gelatoMelt   4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.anim-bite1     { animation: bite1        6.0s ease-in-out infinite; transform-box: fill-box; }
+.anim-bite2     { animation: bite2        6.0s ease-in-out infinite; transform-box: fill-box; }
+.anim-bite3     { animation: bite3        6.0s ease-in-out infinite; transform-box: fill-box; }
+
+/* ── Sparkle pulse ── */
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1) rotate(0deg); }
+  50%       { opacity: 1;    transform: scale(1.3) rotate(20deg); }
+}
+.sparkle          { animation: sparklePulse 3s ease-in-out infinite; }
+.sparkle-delay-1  { animation-delay: 0.6s; }
+.sparkle-delay-2  { animation-delay: 1.2s; }
+.sparkle-delay-3  { animation-delay: 1.8s; }
